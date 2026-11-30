@@ -109,4 +109,4 @@ Code and data (including the certificates) are under the MIT License, © 2026 Me
 ## Citation
 
 Jon Radoff, *The regular heptagon maximises the distance product at diameter 2: Erdős Problem #1045 for n = 7*,
-2026. Code and data: DOI `10.5281/zenodo.XXXXXXX` (placeholder).
+2026. Code and data: DOI [10.5281/zenodo.24693811](https://doi.org/10.5281/zenodo.24693811).
