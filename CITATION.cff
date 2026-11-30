@@ -22,3 +22,8 @@ abstract: >-
   problem to seven low-dimensional inequalities, certified by 97,971 interval boxes checked by two separately
   written Arb verifiers. Produced by an AI agent pipeline (Claude Code, with Codex and Gemini as reviewers)
   under the direction of Jon Radoff.
+doi: 10.5281/zenodo.24693810
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24693811
+    description: "Version 1.0.0"

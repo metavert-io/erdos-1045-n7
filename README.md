@@ -1,5 +1,7 @@
 # Erdős Problem #1045 for seven points
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24693811.svg)](https://doi.org/10.5281/zenodo.24693811)
+
 **Claim.** For any seven points z₁, …, z₇ in the plane with |zᵢ − zⱼ| ≤ 2 for all i, j,
 
   ∏_{i≠j} |zᵢ − zⱼ| ≤ 7⁷ sec⁴²(π/14) ≈ 2.392 × 10⁶,
@@ -93,6 +95,12 @@ Jon Radoff directed an AI agent pipeline that produced the argument, the code an
 did the mathematics and the computations, and a separate agent instance audited them and wrote the second verifier.
 OpenAI's Codex and Google's Gemini reviewed the argument and code as blind adversarial referees. Jon Radoff is
 responsible for the result. Please report errors as issues on this repository.
+
+## How to cite
+
+Jon Radoff, *Erdős Problem #1045 for seven points: a computer-assisted proof*, v1.0.0 (2026), Zenodo,
+doi:[10.5281/zenodo.24693811](https://doi.org/10.5281/zenodo.24693811) (all versions:
+[10.5281/zenodo.24693810](https://doi.org/10.5281/zenodo.24693810)). See also `CITATION.cff`.
 
 ## Licences
 
