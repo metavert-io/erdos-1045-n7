@@ -96,7 +96,7 @@ responsible for the result. Please report errors as issues on this repository.
 
 ## Licences
 
-Code and data are under the Apache License 2.0 (`LICENSE`). The note is under CC BY 4.0 (`LICENSE-note.md`).
+Code and data (including the certificates) are under the MIT License, © 2026 Metavert LLC (`LICENSE`). The note is © 2026 Jon Radoff under CC BY 4.0 (`LICENSE-note.md`).
 
 ## Citation
 

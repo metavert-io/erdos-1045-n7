@@ -5,4 +5,4 @@ You may share and adapt it for any purpose, provided you give appropriate credit
 licence, and indicate if changes were made.
 
 The code, scripts and data files in this repository (including the certificates) are licensed under the
-Apache License 2.0 (see `LICENSE`).
+MIT License, © 2026 Metavert LLC (see `LICENSE`).
