@@ -1,6 +1,6 @@
 # Erdős Problem #1045 for seven points
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24693811.svg)](https://doi.org/10.5281/zenodo.24693811)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24693810.svg)](https://doi.org/10.5281/zenodo.24693810)
 
 **Claim.** For any seven points z₁, …, z₇ in the plane with |zᵢ − zⱼ| ≤ 2 for all i, j,
 
@@ -12,11 +12,38 @@ This is the case n = 7 of [Erdős Problem #1045](https://www.erdosproblems.com/1
 Piranian (1958): "What is the maximum of ∏_{i≠j}|zᵢ − zⱼ| over n points with all distances at most 2? Is it attained by
 the regular polygon?" For every even n ≥ 4 the answer to the second question is no. Danzer and Pommerenke proved this in
 1967, and it was found again in 2025 by Hu and Tang (n = 4, 6) and by Cambie (all even n ≥ 4), whom the problem page
-credits. For odd n it was known for n ≤ 5 (Cambie–Decadt–Dong–Hu–Tang, 2026) and claimed for all odd n ≥ 2^(10^8)
-(Boyang Hu, 2026). n = 7 is the first open odd case.
+credits. For odd n it was known for n ≤ 5 (n = 5: Ibragimov and Le, 2012; Cambie–Decadt–Dong–Hu–Tang, 2026) and claimed for all odd n ≥ 2^(10^8)
+(Boyang Hu, 2026). In October 2026, before this repository's first release, Liu proved it for n = 7 and 9, and Eren
+for every odd n ≤ 15 (see [Prior work](#prior-work)). The proof here is an independent confirmation of the case n = 7.
 
 Status: a computer-assisted proof. It has **not** been refereed and has **not** been formalised in a proof assistant.
 The full argument is in [`note/erdos1045-n7.md`](note/erdos1045-n7.md).
+
+## Prior work
+
+The case n = 7 was settled before this repository was first released on 30 November 2026:
+
+* **Dylan Z. Liu**, *Exact values and uniqueness for the Erdős–Herzog–Piranian distance product at n = 6, 7, 8 and
+  9*, preprint, Zenodo, deposited 10 October 2026 ([10.5281/zenodo.23288140](https://doi.org/10.5281/zenodo.23288140))
+  and revised 17 October 2026 ([10.5281/zenodo.23433568](https://doi.org/10.5281/zenodo.23433568)). It proves that for
+  n = 7 the maximum of ∏_{i≠j}|zᵢ − zⱼ|/7⁷ is cos(π/14)⁻⁴², attained only by the regular heptagon. The proof is
+  computer-assisted (certified branch-and-bound over strata indexed by spanning trees of the diameter graph), and the
+  preprint also settles n = 6, 8 and 9.
+* **Efe Eren**, *The regular polygon maximises the product of distances of n points of given diameter for odd
+  n ≤ 15*, preprint, Zenodo, 28 October 2026 ([10.5281/zenodo.23730135](https://doi.org/10.5281/zenodo.23730135)). It
+  proves that the regular n-gon is the unique maximiser for every odd n ≤ 15, with a proof by hand for n = 7. It cites
+  Liu's preprint and uses different methods.
+
+We learned of these preprints on 8 December 2026. The proof in this repository was found without knowledge of them and
+by a different method (a case split over the possible diameter graphs, hand bounds, and interval certificates in two
+and three variables), so it confirms the case n = 7 independently; it is not a new result.
+
+Related work on the same problem: Liu ([10.5281/zenodo.23290303](https://doi.org/10.5281/zenodo.23290303), 11 October
+2026) proves that the regular n-gon is a nondegenerate strict local maximiser for every odd n, as does Eren's
+Theorem C. Zixuan He ([10.5281/zenodo.24797805](https://doi.org/10.5281/zenodo.24797805), 3 December 2026) proves a
+quadratic local-maximality estimate for every odd n ≥ 5. Teodor Přibil
+([10.5281/zenodo.24664002](https://doi.org/10.5281/zenodo.24664002), 29 November 2026) gives a computer-assisted proof
+for n = 17 that is conditional on results of Eren's preprint.
 
 ## The proof in six lines
 
@@ -70,12 +97,14 @@ It ends with `REPRODUCTION OK`, and its exit status is non-zero if any check fai
 | `code/checks/` | the hand steps in Arb (Reinhardt constants, Hadamard, Schur), the path identity, the sign patterns and the case split |
 | `reproduce.sh` | runs everything |
 
-## Prior work and credit
+## Other prior work and credit
 
 * Erdős, Herzog and Piranian (J. Analyse Math. 6, 1958): the problem. Pommerenke (Michigan Math. J. 8, 1961):
   Δ ≤ 2^(O(n)) nⁿ.
 * Danzer and Pommerenke (Monatsh. Math. 71, 1967): the maximum for n ≤ 4, and the regular polygon is not optimal for
   any even n ≥ 4.
+* Ibragimov and Le (Involve 5, 2012), as summarised in §1.1 of Liu's preprint: the case n = 5, and the case
+  n = 7 under an additional inequality on the products of the sides.
 * Hu and Tang (note, 3 October 2025): counterexamples for n = 4, 6. Cambie (forum post, 3 October 2025): the regular
   polygon is not optimal for any even n ≥ 4. Both appeared in the problem's forum thread without reference to
   Danzer–Pommerenke, and the problem page credits them.
@@ -85,6 +114,7 @@ It ends with `REPRODUCTION OK`, and its exit status is non-zero if any check fai
 * coleski (2026): a proof of n = 6, presented as Lean-verified, at the configuration Tang had conjectured; its
   Hadamard argument for diameter triangles is adapted here.
 * Boyang Hu (2026): a claimed proof for all odd n ≥ 2^(10^8) (and all even n ≥ 2^(10^120)), with a Lean development.
+* Liu, Eren, He and Přibil (Zenodo, October to December 2026): see [Prior work](#prior-work) above.
 * The Plasma record of the problem.
 
 References are in the note.
@@ -98,9 +128,10 @@ responsible for the result. Please report errors as issues on this repository.
 
 ## How to cite
 
-Jon Radoff, *Erdős Problem #1045 for seven points: a computer-assisted proof*, v1.0.0 (2026), Zenodo,
-doi:[10.5281/zenodo.24693811](https://doi.org/10.5281/zenodo.24693811) (all versions:
-[10.5281/zenodo.24693810](https://doi.org/10.5281/zenodo.24693810)). See also `CITATION.cff`.
+Jon Radoff, *Erdős Problem #1045 for seven points: a computer-assisted proof*, v1.0.1 (2026), Zenodo,
+doi:[10.5281/zenodo.24693810](https://doi.org/10.5281/zenodo.24693810) (all versions; v1.0.0:
+[10.5281/zenodo.24693811](https://doi.org/10.5281/zenodo.24693811)). See also `CITATION.cff`. The case n = 7 was proved
+earlier by Liu and by Eren; please cite their preprints as well (see [Prior work](#prior-work)).
 
 ## Licences
 
@@ -109,4 +140,4 @@ Code and data (including the certificates) are under the MIT License, © 2026 Me
 ## Citation
 
 Jon Radoff, *The regular heptagon maximises the distance product at diameter 2: Erdős Problem #1045 for n = 7*,
-2026. Code and data: DOI [10.5281/zenodo.24693811](https://doi.org/10.5281/zenodo.24693811).
+2026. Code and data: DOI [10.5281/zenodo.24693810](https://doi.org/10.5281/zenodo.24693810) (all versions).

@@ -1,17 +1,20 @@
 # The regular heptagon maximises the distance product at diameter 2
 
-**Jon Radoff** — note, 30 November 2026 (computer-assisted; not refereed; not formalised)
+**Jon Radoff** — note, 30 November 2026; revised 8 December 2026 to credit prior work (computer-assisted; not
+refereed; not formalised)
 
 ## Abstract
 
 For points z₁, …, zₙ in the plane with all pairwise distances at most 2, Erdős, Herzog and Piranian asked for the
 maximum of Δ = ∏_{i≠j} |zᵢ − zⱼ| and whether the regular polygon attains it (Erdős Problem #1045). For even n ≥ 4 it
-does not; for odd n the answer was known to be yes for n ≤ 5. We prove it for n = 7: Δ ≤ 7⁷ sec⁴²(π/14), with
-equality only for the regular heptagon. Known structure results reduce the problem to 18 possible diameter graphs.
+does not. For odd n it does for n ≤ 5 [IL, CDDHT]. Before this note, Liu [Li1] proved it for n = 7 and 9, and Eren [Er]
+for every odd n ≤ 15. We give an independent computer-assisted proof of the case n = 7, by a different method:
+Δ ≤ 7⁷ sec⁴²(π/14), with equality only for the regular heptagon. Known structure results reduce the problem to 18
+possible diameter graphs.
 Hand estimates (a Hadamard bound and a
 Schur–Vandermonde bound) remove the graphs with a triangle or a vertex of degree at least 5, and a stability form of
 Reinhardt's perimeter inequality bounds the sides and long diagonals from below. The graphs with a Hamiltonian
-diameter path, which include the heptagon's own, are handled by a new decomposition of log Δ into terms that each
+diameter path, which include the heptagon's own, are handled by a decomposition of log Δ into terms that each
 depend on two neighbouring angles, which reduces this case to a two-variable tangent-plane inequality and a
 three-variable "end lemma". The remaining graphs are handled by
 determinant envelopes in three variables. The seven low-dimensional inequalities are certified by interval
@@ -24,8 +27,9 @@ For z = (z₁, …, zₙ) ∈ ℂⁿ with |zᵢ − zⱼ| ≤ 2 for all i, j, le
 
   Δ(z) = ∏_{i≠j} |zᵢ − zⱼ| = ∏_{i<j} |zᵢ − zⱼ|².
 
-**Theorem.** If n = 7, then Δ(z) ≤ K := 7⁷ sec⁴²(π/14) (log K = 14.68782441492926…), with equality if and only if
-z₁, …, z₇ are the vertices of a regular heptagon of diameter 2.
+**Theorem** (Liu [Li1, Theorem 1.3]; Eren [Er, Theorem 1.1]). If n = 7, then Δ(z) ≤ K := 7⁷ sec⁴²(π/14)
+(log K = 14.68782441492926…), with equality if and only if z₁, …, z₇ are the vertices of a regular heptagon of
+diameter 2.
 
 The regular heptagon of diameter 2 has circumradius sec(π/14), side a* = 4 sin(π/14), short diagonal
 b* = 8 sin(π/14) cos(π/7) and long diagonal 2, so K = 4⁷ a*¹⁴ b*¹⁴, which is the value in the problem statement.
@@ -39,9 +43,21 @@ Then s(g) = a*, 4q(g, g) = b*², and log K = 7 log 4 + 7 φ(g, g).
 optimal for any even n ≥ 4. This was found again in the problem's forum thread on 3 October 2025: Hu and Tang [HT] gave
 counterexamples for n = 4 and 6, and Cambie [Ca] showed it for every even n ≥ 4; the problem page [E] credits them.
 Sothanaphan [So] and then Cambie, Decadt, Dong, Hu and Tang [CDDHT] proved lim inf Δ_max/nⁿ > 1 along even n (constants
-1.037 and 1.268). [CDDHT] also determined the maximum for n ≤ 5 (n = 5 for the first time) and conjectured that the
-regular polygon is optimal for every odd n. coleski [C] gives a proof of n = 6, presented as Lean-verified, and B. Hu
+1.037 and 1.268). Ibragimov and Le [IL] proved the case n = 5, and the case n = 7 under an additional inequality on
+the products of the sides (as summarised in [Li1, §1.1]). [CDDHT] also determined the maximum for n ≤ 5 and
+conjectured that the regular polygon is optimal for every odd n; according to [Li1, §1.1], this conjecture goes back
+to Danzer and Pommerenke [DP]. coleski [C] gives a proof of n = 6, presented as Lean-verified, and B. Hu
 [Hu] claims a proof for every odd n ≥ 2^(10^8) and every even n ≥ 2^(10^120).
+
+**Prior work on n = 7.** The case n = 7 was settled before this note was first released (30 November 2026). Liu [Li1]
+determined the maximum for n = 6, 7, 8 and 9 and showed that the maximiser is unique in each case, by a
+computer-assisted proof (certified branch-and-bound over strata indexed by spanning trees of the diameter graph); for
+n = 7 the maximum is K, attained only by the regular heptagon. Eren [Er] proved that the regular n-gon is the unique
+maximiser for every odd n ≤ 15, with a proof by hand for n = 7. Liu [Li2] and Eren [Er, Theorem C] also proved that the
+regular n-gon is a nondegenerate strict local maximiser for every odd n, He [He] proved a quadratic local-maximality
+estimate for every odd n ≥ 5, and Přibil [Pr] gives a computer-assisted proof for n = 17 that is conditional on results
+of [Er]. We learned of these preprints on 8 December 2026. The proof below was found without knowledge of them and by a
+different method, so it is an independent confirmation of the case n = 7, not a new result.
 
 ## 2. Structure of a maximiser
 
@@ -292,12 +308,25 @@ python-flint, and the Python interpreter. The proof has not been formalised in a
 - [Datta] B. Datta, *A discrete isoperimetric problem*, Geom. Dedicata 64 (1997), 55–68.
 - [E] T. F. Bloom, *Erdős Problem #1045*, https://www.erdosproblems.com/1045.
 - [EHP] P. Erdős, F. Herzog, G. Piranian, *Metric properties of polynomials*, J. Analyse Math. 6 (1958), 125–148.
+- [Er] E. Eren, *The regular polygon maximises the product of distances of n points of given diameter for odd n ≤ 15*,
+  preprint, Zenodo (28 October 2026), doi:10.5281/zenodo.23730135.
+- [He] Z. He, *Quadratic local maximality of the regular odd polygon for the fixed-diameter distance product*, preprint,
+  Zenodo (3 December 2026), doi:10.5281/zenodo.24797805.
 - [HP] H. Hopf, E. Pannwitz, Aufgabe 167, Jahresber. Deutsch. Math.-Verein. 43 (1934), 114.
 - [Hu] B. Hu, *Eventual maximizers of the planar distance product*, manuscript (revised 22 September 2026) and Lean
   development, GitHub repository Rogerhu12/Erdos1045; proof claim on erdosproblems.com, 23 September 2026.
 - [HT] T. Hu, Q. Tang, *Counterexamples for Problem #1045*, note, version 1.0 (3 October 2025), GitHub repository
   QuanyuTang/counterexamples-problem-1045.
+- [IL] Z. Ibragimov, T. Le, *The n-diameter of planar sets of constant width*, Involve 5 (2012), no. 3, 327–338,
+  doi:10.2140/involve.2012.5.327.
+- [Li1] D. Z. Liu, *Exact values and uniqueness for the Erdős–Herzog–Piranian distance product at n = 6, 7, 8 and 9*,
+  preprint, Zenodo, version 1 (10 October 2026), doi:10.5281/zenodo.23288140; version 2 (17 October 2026),
+  doi:10.5281/zenodo.23433568.
+- [Li2] D. Z. Liu, *Strict local maxima of the Erdős–Herzog–Piranian distance product: the regular polygons and the
+  Danzer–Pommerenke configurations*, preprint, Zenodo (11 October 2026), doi:10.5281/zenodo.23290303.
 - [Po] Ch. Pommerenke, *On metric properties of complex polynomials*, Michigan Math. J. 8 (1961), 97–115.
+- [Pr] T. Přibil, *The regular 17-gon maximises the product of distances of 17 points of diameter 2: a computer-assisted
+  proof conditional on Efe Eren's window reduction*, preprint, Zenodo (29 November 2026), doi:10.5281/zenodo.24664002.
 - [R] K. Reinhardt, *Extremale Polygone gegebenen Durchmessers*, Jahresber. Deutsch. Math.-Verein. 31 (1922), 251–270.
 - [S] I. Schur, *Über die Verteilung der Wurzeln bei gewissen algebraischen Gleichungen mit ganzzahligen
   Koeffizienten*, Math. Z. 1 (1918), 377–402; T. J. Stieltjes, Sur quelques théorèmes d'algèbre, C. R. Acad. Sci.
