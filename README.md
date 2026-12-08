@@ -12,7 +12,7 @@ This is the case n = 7 of [Erdős Problem #1045](https://www.erdosproblems.com/1
 Piranian (1958): "What is the maximum of ∏_{i≠j}|zᵢ − zⱼ| over n points with all distances at most 2? Is it attained by
 the regular polygon?" For every even n ≥ 4 the answer to the second question is no. Danzer and Pommerenke proved this in
 1967, and it was found again in 2025 by Hu and Tang (n = 4, 6) and by Cambie (all even n ≥ 4), whom the problem page
-credits. For odd n it was known for n ≤ 5 (Cambie–Decadt–Dong–Hu–Tang, 2026) and claimed for all odd n ≥ 2^(10^8)
+credits. For odd n it was known for n ≤ 5 (n = 5: Ibragimov and Le, 2012; Cambie–Decadt–Dong–Hu–Tang, 2026) and claimed for all odd n ≥ 2^(10^8)
 (Boyang Hu, 2026). In October 2026, before this repository's first release, Liu proved it for n = 7 and 9, and Eren
 for every odd n ≤ 15 (see [Prior work](#prior-work)). The proof here is an independent confirmation of the case n = 7.
 
@@ -103,6 +103,8 @@ It ends with `REPRODUCTION OK`, and its exit status is non-zero if any check fai
   Δ ≤ 2^(O(n)) nⁿ.
 * Danzer and Pommerenke (Monatsh. Math. 71, 1967): the maximum for n ≤ 4, and the regular polygon is not optimal for
   any even n ≥ 4.
+* Ibragimov and Le (Involve 5, 2012), as summarised in §1.1 of Liu's preprint: the case n = 5, and the case
+  n = 7 under an additional inequality on the products of the sides.
 * Hu and Tang (note, 3 October 2025): counterexamples for n = 4, 6. Cambie (forum post, 3 October 2025): the regular
   polygon is not optimal for any even n ≥ 4. Both appeared in the problem's forum thread without reference to
   Danzer–Pommerenke, and the problem page credits them.

@@ -7,7 +7,7 @@ refereed; not formalised)
 
 For points z₁, …, zₙ in the plane with all pairwise distances at most 2, Erdős, Herzog and Piranian asked for the
 maximum of Δ = ∏_{i≠j} |zᵢ − zⱼ| and whether the regular polygon attains it (Erdős Problem #1045). For even n ≥ 4 it
-does not. For odd n it does for n ≤ 5 [CDDHT]. Before this note, Liu [Li1] proved it for n = 7 and 9, and Eren [Er]
+does not. For odd n it does for n ≤ 5 [IL, CDDHT]. Before this note, Liu [Li1] proved it for n = 7 and 9, and Eren [Er]
 for every odd n ≤ 15. We give an independent computer-assisted proof of the case n = 7, by a different method:
 Δ ≤ 7⁷ sec⁴²(π/14), with equality only for the regular heptagon. Known structure results reduce the problem to 18
 possible diameter graphs.
@@ -43,8 +43,10 @@ Then s(g) = a*, 4q(g, g) = b*², and log K = 7 log 4 + 7 φ(g, g).
 optimal for any even n ≥ 4. This was found again in the problem's forum thread on 3 October 2025: Hu and Tang [HT] gave
 counterexamples for n = 4 and 6, and Cambie [Ca] showed it for every even n ≥ 4; the problem page [E] credits them.
 Sothanaphan [So] and then Cambie, Decadt, Dong, Hu and Tang [CDDHT] proved lim inf Δ_max/nⁿ > 1 along even n (constants
-1.037 and 1.268). [CDDHT] also determined the maximum for n ≤ 5 and conjectured that the
-regular polygon is optimal for every odd n. coleski [C] gives a proof of n = 6, presented as Lean-verified, and B. Hu
+1.037 and 1.268). Ibragimov and Le [IL] proved the case n = 5, and the case n = 7 under an additional inequality on
+the products of the sides (as summarised in [Li1, §1.1]). [CDDHT] also determined the maximum for n ≤ 5 and
+conjectured that the regular polygon is optimal for every odd n; according to [Li1, §1.1], this conjecture goes back
+to Danzer and Pommerenke [DP]. coleski [C] gives a proof of n = 6, presented as Lean-verified, and B. Hu
 [Hu] claims a proof for every odd n ≥ 2^(10^8) and every even n ≥ 2^(10^120).
 
 **Prior work on n = 7.** The case n = 7 was settled before this note was first released (30 November 2026). Liu [Li1]
@@ -315,6 +317,8 @@ python-flint, and the Python interpreter. The proof has not been formalised in a
   development, GitHub repository Rogerhu12/Erdos1045; proof claim on erdosproblems.com, 23 September 2026.
 - [HT] T. Hu, Q. Tang, *Counterexamples for Problem #1045*, note, version 1.0 (3 October 2025), GitHub repository
   QuanyuTang/counterexamples-problem-1045.
+- [IL] Z. Ibragimov, T. Le, *The n-diameter of planar sets of constant width*, Involve 5 (2012), no. 3, 327–338,
+  doi:10.2140/involve.2012.5.327.
 - [Li1] D. Z. Liu, *Exact values and uniqueness for the Erdős–Herzog–Piranian distance product at n = 6, 7, 8 and 9*,
   preprint, Zenodo, version 1 (10 October 2026), doi:10.5281/zenodo.23288140; version 2 (17 October 2026),
   doi:10.5281/zenodo.23433568.
