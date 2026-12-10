@@ -23,14 +23,14 @@ abstract: >-
   October 2026, doi:10.5281/zenodo.23730135); Ibragimov and Le (Involve 5, 2012) had proved it under an
   additional inequality on the products of the sides, as summarised in §1.1 of Liu's preprint. This proof
   was found independently and confirms Liu's and Efe Eren's result. Its overall route differs from both,
-  but it shares ideas with each: like Liu's proof it splits by the diameter graph and certifies the cases
-  by interval branch-and-bound, and like Efe Eren's proof for n = 7 its main step sums a tangent-plane
-  inequality, with Reinhardt's perimeter theorem. Hand estimates and a decomposition of the path family
-  reduce the problem to seven low-dimensional inequalities, certified by 97,971 interval boxes checked by
-  two separately written Arb verifiers. Produced by an AI agent pipeline under the direction of Jon Radoff:
-  Claude Code (Anthropic) found the decomposition of the path family, assembled the argument and wrote the
-  code and the note; Codex (OpenAI) and Gemini (Google) proposed five of the lemmas the proof uses, and
-  later reviewed it as blind adversarial referees.
+  but it shares ideas with each: like Liu's proof it splits into cases by the diameter graph (Liu by its
+  spanning trees) and certifies the cases by interval branch-and-bound, and like Efe Eren's proof for n = 7
+  its main step sums a tangent-plane inequality, with Reinhardt's perimeter theorem. Hand estimates and a
+  decomposition of the path family reduce the problem to seven low-dimensional inequalities, certified by
+  97,971 interval boxes checked by two separately written Arb verifiers. Produced by an AI agent pipeline
+  under the direction of Jon Radoff: Claude Code (Anthropic) found the decomposition of the path family,
+  assembled the argument and wrote the code and the note; Codex (OpenAI) and Gemini (Google) proposed five
+  of the lemmas the proof uses, and later reviewed it as blind adversarial referees.
 doi: 10.5281/zenodo.24693810
 identifiers:
   - type: doi

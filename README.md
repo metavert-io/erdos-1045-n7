@@ -41,9 +41,9 @@ sides, as summarised in §1.1 of Liu's preprint.
 We learned of Liu's and Efe Eren's preprints on 8 December 2026. The proof in this repository was found without
 knowledge of them, so it confirms the case n = 7 independently; it is not a new result. Its overall route differs from
 both (a case split over the 18 possible diameter graphs, hand bounds, and interval certificates in two and three
-variables), but it shares ideas with each: like Liu's proof it splits by the diameter graph and certifies the cases by
-interval branch-and-bound, and like Efe Eren's proof for n = 7 its main step sums a tangent-plane inequality, with
-Reinhardt's perimeter theorem.
+variables), but it shares ideas with each: like Liu's proof it splits into cases by the diameter graph (Liu by its
+spanning trees) and certifies the cases by interval branch-and-bound, and like Efe Eren's proof for n = 7 its main step
+sums a tangent-plane inequality, with Reinhardt's perimeter theorem.
 
 Related work on the same problem: Liu ([10.5281/zenodo.23290303](https://doi.org/10.5281/zenodo.23290303), 11 October
 2026) proves that the regular n-gon is a nondegenerate strict local maximiser for every odd n, as does Theorem C of
@@ -132,13 +132,14 @@ References are in the note.
 Jon Radoff directed an AI agent pipeline that produced the argument, the code and the note. Claude Code (Anthropic)
 adapted coleski's Hadamard argument for diameter triangles to n = 7, found the decomposition of the path family into
 local terms (with its tangent-plane inequality and end lemma), assembled the argument, wrote the certificate search and
-the first verifier, ran the computations and wrote the note. A separate agent instance audited the work and wrote the
-second verifier, which shares no code with the search. OpenAI's Codex and Google's Gemini proposed candidate lemmas, of
-which the proof uses five: the bound for a vertex of degree ≥ 5 and the degree-4 envelope, which both proposed, and the
-Reinhardt stability bounds (with corrected constants), leaf peeling and the structure that convex position forces (a
-diameter path is the star {7/3}, with angles summing to π, and the trees T1, T2, T4 and T5 each have one sign octant),
-which Gemini proposed. Later, after the proof was complete, Codex and Gemini reviewed the argument and code as blind
-adversarial referees. Jon Radoff is responsible for the result. Please report errors as issues on this repository.
+the first verifier, and ran the computations. A separate Claude Code instance audited the work, wrote the second
+verifier, which shares no code with the search, and drafted the note. OpenAI's Codex and Google's Gemini proposed
+candidate lemmas, of which the proof uses five: the bound for a vertex of degree ≥ 5 and the degree-4 envelope, which
+both proposed, and the Reinhardt stability bounds (with corrected constants), leaf peeling and the structure that convex
+position forces (a diameter path is the star {7/3}, with angles summing to π, and the trees T1, T2, T4 and T5 each have
+one sign octant), which Gemini proposed. Later, after the proof was complete, Codex and Gemini reviewed the argument and
+code as blind adversarial referees. Jon Radoff is responsible for the result. Please report errors as issues on this
+repository.
 
 ## How to cite
 

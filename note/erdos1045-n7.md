@@ -61,10 +61,10 @@ estimate for every odd n ≥ 5, and Přibil [Pr] gives a computer-assisted proof
 of [Er]. We learned of these preprints on 8 December 2026. The proof below was found without knowledge of them, so it
 is an independent confirmation of the case n = 7, not a new result. Its overall route differs from those of [Li1] and
 [Er] (a case split over the 18 possible diameter graphs, hand bounds, and interval certificates in two and three
-variables), but it shares ideas with each: like Liu's proof it splits by the diameter graph and certifies the cases by
-interval branch-and-bound, and like Efe Eren's proof for n = 7 its main step (§8) sums a tangent-plane inequality, with
-Reinhardt's perimeter theorem (in [Er] through the perimeter bound in the summation, here through the bounds of
-Lemma 1).
+variables), but it shares ideas with each: like Liu's proof it splits into cases by the diameter graph (in [Li1] by
+its spanning trees) and certifies the cases by interval branch-and-bound, and like Efe Eren's proof for n = 7 its main
+step (§8) sums a tangent-plane inequality, with Reinhardt's perimeter theorem (in [Er] through the perimeter bound in
+the summation, here through the bounds of Lemma 1).
 
 ## 2. Structure of a maximiser
 
@@ -306,13 +306,13 @@ python-flint, and the Python interpreter. The proof has not been formalised in a
 
 Jon Radoff directed an AI agent pipeline that produced the argument, the code and this note. Claude Code (Anthropic)
 adapted coleski's Hadamard argument for n = 6 [C] to prove Lemma 2, found the decomposition of §8 (the path identity,
-Lemma 7 and Lemma 8), assembled the argument, wrote the search and the first verifier, ran the computations and wrote
-this note. A separate agent instance audited the work and wrote the second verifier (`code/verify_independent/`).
-OpenAI's Codex and Google's Gemini proposed candidate lemmas, of which the proof uses five: Lemma 3 and the envelope of
-§6 (Lemma 4), which both proposed, and Lemma 1 (Gemini's rounded constants 0.964 and 0.209 were slightly too large and
-are corrected here), the leaf peeling of §7, and the structure that convex position forces (in §8 a diameter path is
-the star {7/3}, with Σγⱼ = π; in §7 each tree has one sign octant, Lemma 5), which Gemini proposed. Later, after the
-proof was complete, Codex and Gemini reviewed the argument and the code as blind adversarial referees. Jon Radoff is
+Lemma 7 and Lemma 8), assembled the argument, wrote the search and the first verifier, and ran the computations. A
+separate Claude Code instance audited the work, wrote the second verifier (`code/verify_independent/`) and drafted this
+note. OpenAI's Codex and Google's Gemini proposed candidate lemmas, of which the proof uses five: Lemma 3 and the
+envelope of §6 (Lemma 4), which both proposed, and Lemma 1 (Gemini's rounded constants 0.964 and 0.209 were slightly too
+large and are corrected here), the leaf peeling of §7, and the structure that convex position forces (in §8 a diameter
+path is the star {7/3}, with Σγⱼ = π; in §7 each tree has one sign octant, Lemma 5), which Gemini proposed. Later, after
+the proof was complete, Codex and Gemini reviewed the argument and the code as blind adversarial referees. Jon Radoff is
 responsible for the result. Please report errors as issues on the repository.
 
 ## References
