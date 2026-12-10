@@ -13,8 +13,9 @@ Piranian (1958): "What is the maximum of ∏_{i≠j}|zᵢ − zⱼ| over n point
 the regular polygon?" For every even n ≥ 4 the answer to the second question is no. Danzer and Pommerenke proved this in
 1967, and it was found again in 2025 by Hu and Tang (n = 4, 6) and by Cambie (all even n ≥ 4), whom the problem page
 credits. For odd n it was known for n ≤ 5 (n = 5: Ibragimov and Le, 2012; Cambie–Decadt–Dong–Hu–Tang, 2026) and claimed for all odd n ≥ 2^(10^8)
-(Boyang Hu, 2026). In October 2026, before this repository's first release, Liu proved it for n = 7 and 9, and Eren
-for every odd n ≤ 15 (see [Prior work](#prior-work)). The proof here is an independent confirmation of the case n = 7.
+(Boyang Hu, 2026). In October 2026, before this repository's first release, Dylan Z. Liu proved it for n = 7 and 9, and
+Efe Eren for every odd n ≤ 15 (see [Prior work](#prior-work)). The proof here is an independent confirmation of the case
+n = 7.
 
 Status: a computer-assisted proof. It has **not** been refereed and has **not** been formalised in a proof assistant.
 The full argument is in [`note/erdos1045-n7.md`](note/erdos1045-n7.md).
@@ -32,18 +33,24 @@ The case n = 7 was settled before this repository was first released on 30 Novem
 * **Efe Eren**, *The regular polygon maximises the product of distances of n points of given diameter for odd
   n ≤ 15*, preprint, Zenodo, 28 October 2026 ([10.5281/zenodo.23730135](https://doi.org/10.5281/zenodo.23730135)). It
   proves that the regular n-gon is the unique maximiser for every odd n ≤ 15, with a proof by hand for n = 7. It cites
-  Liu's preprint and uses different methods.
+  Liu's preprints and says that its proofs are independent of them and use different methods.
 
-We learned of these preprints on 8 December 2026. The proof in this repository was found without knowledge of them and
-by a different method (a case split over the possible diameter graphs, hand bounds, and interval certificates in two
-and three variables), so it confirms the case n = 7 independently; it is not a new result.
+Earlier, Ibragimov and Le (Involve 5, 2012) proved the case n = 7 under an additional inequality on the products of the
+sides, as summarised in §1.1 of Liu's preprint.
+
+We learned of Liu's and Efe Eren's preprints on 8 December 2026. The proof in this repository was found without
+knowledge of them, so it confirms the case n = 7 independently; it is not a new result. Its overall route differs from
+both (a case split over the 18 possible diameter graphs, hand bounds, and interval certificates in two and three
+variables), but it shares ideas with each: like Liu's proof it splits by the diameter graph and certifies the cases by
+interval branch-and-bound, and like Efe Eren's proof for n = 7 its main step sums a tangent-plane inequality, with
+Reinhardt's perimeter theorem.
 
 Related work on the same problem: Liu ([10.5281/zenodo.23290303](https://doi.org/10.5281/zenodo.23290303), 11 October
-2026) proves that the regular n-gon is a nondegenerate strict local maximiser for every odd n, as does Eren's
-Theorem C. Zixuan He ([10.5281/zenodo.24797805](https://doi.org/10.5281/zenodo.24797805), 3 December 2026) proves a
-quadratic local-maximality estimate for every odd n ≥ 5. Teodor Přibil
+2026) proves that the regular n-gon is a nondegenerate strict local maximiser for every odd n, as does Theorem C of
+Efe Eren's preprint. Zixuan He ([10.5281/zenodo.24797805](https://doi.org/10.5281/zenodo.24797805), 3 December 2026)
+proves a quadratic local-maximality estimate for every odd n ≥ 5. Teodor Přibil
 ([10.5281/zenodo.24664002](https://doi.org/10.5281/zenodo.24664002), 29 November 2026) gives a computer-assisted proof
-for n = 17 that is conditional on results of Eren's preprint.
+for n = 17 that is conditional on results of Efe Eren's preprint.
 
 ## The proof in six lines
 
@@ -114,7 +121,8 @@ It ends with `REPRODUCTION OK`, and its exit status is non-zero if any check fai
 * coleski (2026): a proof of n = 6, presented as Lean-verified, at the configuration Tang had conjectured; its
   Hadamard argument for diameter triangles is adapted here.
 * Boyang Hu (2026): a claimed proof for all odd n ≥ 2^(10^8) (and all even n ≥ 2^(10^120)), with a Lean development.
-* Liu, Eren, He and Přibil (Zenodo, October to December 2026): see [Prior work](#prior-work) above.
+* Dylan Z. Liu, Efe Eren, Zixuan He and Teodor Přibil (Zenodo, October to December 2026): see
+  [Prior work](#prior-work) above.
 * The Plasma record of the problem.
 
 References are in the note.
@@ -122,16 +130,23 @@ References are in the note.
 ## How this was made
 
 Jon Radoff directed an AI agent pipeline that produced the argument, the code and the note. Claude Code (Anthropic)
-did the mathematics and the computations, and a separate agent instance audited them and wrote the second verifier.
-OpenAI's Codex and Google's Gemini reviewed the argument and code as blind adversarial referees. Jon Radoff is
-responsible for the result. Please report errors as issues on this repository.
+adapted coleski's Hadamard argument for diameter triangles to n = 7, found the decomposition of the path family into
+local terms (with its tangent-plane inequality and end lemma), assembled the argument, wrote the certificate search and
+the first verifier, ran the computations and wrote the note. A separate agent instance audited the work and wrote the
+second verifier, which shares no code with the search. OpenAI's Codex and Google's Gemini proposed candidate lemmas, of
+which the proof uses five: the bound for a vertex of degree ≥ 5 and the degree-4 envelope, which both proposed, and the
+Reinhardt stability bounds (with corrected constants), leaf peeling and the structure that convex position forces (a
+diameter path is the star {7/3}, with angles summing to π, and the trees T1, T2, T4 and T5 each have one sign octant),
+which Gemini proposed. Later, after the proof was complete, Codex and Gemini reviewed the argument and code as blind
+adversarial referees. Jon Radoff is responsible for the result. Please report errors as issues on this repository.
 
 ## How to cite
 
-Jon Radoff, *Erdős Problem #1045 for seven points: a computer-assisted proof*, v1.0.1 (2026), Zenodo,
+Jon Radoff, *Erdős Problem #1045 for seven points: a computer-assisted proof*, v1.0.2 (2026), Zenodo,
 doi:[10.5281/zenodo.24693810](https://doi.org/10.5281/zenodo.24693810) (all versions; v1.0.0:
-[10.5281/zenodo.24693811](https://doi.org/10.5281/zenodo.24693811)). See also `CITATION.cff`. The case n = 7 was proved
-earlier by Liu and by Eren; please cite their preprints as well (see [Prior work](#prior-work)).
+[10.5281/zenodo.24693811](https://doi.org/10.5281/zenodo.24693811); v1.0.1:
+[10.5281/zenodo.24989459](https://doi.org/10.5281/zenodo.24989459)). See also `CITATION.cff`. The case n = 7 was proved
+earlier by Dylan Z. Liu and by Efe Eren; please cite their preprints as well (see [Prior work](#prior-work)).
 
 ## Licences
 

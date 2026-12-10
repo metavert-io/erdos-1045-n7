@@ -1,15 +1,16 @@
 # The regular heptagon maximises the distance product at diameter 2
 
-**Jon Radoff** — note, 30 November 2026; revised 8 December 2026 to credit prior work (computer-assisted; not
-refereed; not formalised)
+**Jon Radoff** — note, 30 November 2026; revised 8 December 2026 to credit prior work and 10 December 2026 to correct
+the credits (computer-assisted; not refereed; not formalised)
 
 ## Abstract
 
 For points z₁, …, zₙ in the plane with all pairwise distances at most 2, Erdős, Herzog and Piranian asked for the
 maximum of Δ = ∏_{i≠j} |zᵢ − zⱼ| and whether the regular polygon attains it (Erdős Problem #1045). For even n ≥ 4 it
-does not. For odd n it does for n ≤ 5 [IL, CDDHT]. Before this note, Liu [Li1] proved it for n = 7 and 9, and Eren [Er]
-for every odd n ≤ 15. We give an independent computer-assisted proof of the case n = 7, by a different method:
-Δ ≤ 7⁷ sec⁴²(π/14), with equality only for the regular heptagon. Known structure results reduce the problem to 18
+does not. For odd n it does for n ≤ 5 [IL, CDDHT]. Before this note, Liu [Li1] proved it for n = 7 and 9, and
+Efe Eren [Er] for every odd n ≤ 15. We give an independent computer-assisted proof of the case n = 7:
+Δ ≤ 7⁷ sec⁴²(π/14), with equality only for the regular heptagon. Its overall route differs from theirs, but it shares
+ideas with each (§1, "Prior work on n = 7"). Known structure results reduce the problem to 18
 possible diameter graphs.
 Hand estimates (a Hadamard bound and a
 Schur–Vandermonde bound) remove the graphs with a triangle or a vertex of degree at least 5, and a stability form of
@@ -27,7 +28,7 @@ For z = (z₁, …, zₙ) ∈ ℂⁿ with |zᵢ − zⱼ| ≤ 2 for all i, j, le
 
   Δ(z) = ∏_{i≠j} |zᵢ − zⱼ| = ∏_{i<j} |zᵢ − zⱼ|².
 
-**Theorem** (Liu [Li1, Theorem 1.3]; Eren [Er, Theorem 1.1]). If n = 7, then Δ(z) ≤ K := 7⁷ sec⁴²(π/14)
+**Theorem** (Liu [Li1, Theorem 1.3]; Efe Eren [Er, Theorem 1.1]). If n = 7, then Δ(z) ≤ K := 7⁷ sec⁴²(π/14)
 (log K = 14.68782441492926…), with equality if and only if z₁, …, z₇ are the vertices of a regular heptagon of
 diameter 2.
 
@@ -49,15 +50,21 @@ conjectured that the regular polygon is optimal for every odd n; according to [L
 to Danzer and Pommerenke [DP]. coleski [C] gives a proof of n = 6, presented as Lean-verified, and B. Hu
 [Hu] claims a proof for every odd n ≥ 2^(10^8) and every even n ≥ 2^(10^120).
 
-**Prior work on n = 7.** The case n = 7 was settled before this note was first released (30 November 2026). Liu [Li1]
+**Prior work on n = 7.** Ibragimov and Le [IL] proved the case n = 7 under an additional inequality on the products of
+the sides (see above). The case was settled before this note was first released (30 November 2026). Liu [Li1]
 determined the maximum for n = 6, 7, 8 and 9 and showed that the maximiser is unique in each case, by a
 computer-assisted proof (certified branch-and-bound over strata indexed by spanning trees of the diameter graph); for
-n = 7 the maximum is K, attained only by the regular heptagon. Eren [Er] proved that the regular n-gon is the unique
-maximiser for every odd n ≤ 15, with a proof by hand for n = 7. Liu [Li2] and Eren [Er, Theorem C] also proved that the
-regular n-gon is a nondegenerate strict local maximiser for every odd n, He [He] proved a quadratic local-maximality
+n = 7 the maximum is K, attained only by the regular heptagon. Efe Eren [Er] proved that the regular n-gon is the unique
+maximiser for every odd n ≤ 15, with a proof by hand for n = 7. Liu [Li2] and Efe Eren [Er, Theorem C] also proved that
+the regular n-gon is a nondegenerate strict local maximiser for every odd n, He [He] proved a quadratic local-maximality
 estimate for every odd n ≥ 5, and Přibil [Pr] gives a computer-assisted proof for n = 17 that is conditional on results
-of [Er]. We learned of these preprints on 8 December 2026. The proof below was found without knowledge of them and by a
-different method, so it is an independent confirmation of the case n = 7, not a new result.
+of [Er]. We learned of these preprints on 8 December 2026. The proof below was found without knowledge of them, so it
+is an independent confirmation of the case n = 7, not a new result. Its overall route differs from those of [Li1] and
+[Er] (a case split over the 18 possible diameter graphs, hand bounds, and interval certificates in two and three
+variables), but it shares ideas with each: like Liu's proof it splits by the diameter graph and certifies the cases by
+interval branch-and-bound, and like Efe Eren's proof for n = 7 its main step (§8) sums a tangent-plane inequality, with
+Reinhardt's perimeter theorem (in [Er] through the perimeter bound in the summation, here through the bounds of
+Lemma 1).
 
 ## 2. Structure of a maximiser
 
@@ -295,6 +302,19 @@ sums and runs everything; with `--regenerate` it also reruns the search and veri
 Reinhardt's perimeter theorem, the Fekete/Schur discriminant maximum, the correctness of Arb (FLINT) and of
 python-flint, and the Python interpreter. The proof has not been formalised in a proof assistant.
 
+## 10. How this was made
+
+Jon Radoff directed an AI agent pipeline that produced the argument, the code and this note. Claude Code (Anthropic)
+adapted coleski's Hadamard argument for n = 6 [C] to prove Lemma 2, found the decomposition of §8 (the path identity,
+Lemma 7 and Lemma 8), assembled the argument, wrote the search and the first verifier, ran the computations and wrote
+this note. A separate agent instance audited the work and wrote the second verifier (`code/verify_independent/`).
+OpenAI's Codex and Google's Gemini proposed candidate lemmas, of which the proof uses five: Lemma 3 and the envelope of
+§6 (Lemma 4), which both proposed, and Lemma 1 (Gemini's rounded constants 0.964 and 0.209 were slightly too large and
+are corrected here), the leaf peeling of §7, and the structure that convex position forces (in §8 a diameter path is
+the star {7/3}, with Σγⱼ = π; in §7 each tree has one sign octant, Lemma 5), which Gemini proposed. Later, after the
+proof was complete, Codex and Gemini reviewed the argument and the code as blind adversarial referees. Jon Radoff is
+responsible for the result. Please report errors as issues on the repository.
+
 ## References
 
 - [CDDHT] S. Cambie, A. Decadt, Y. Dong, T. Hu, Q. Tang, *On the maximum product of distances of diameter 2 point
@@ -308,8 +328,8 @@ python-flint, and the Python interpreter. The proof has not been formalised in a
 - [Datta] B. Datta, *A discrete isoperimetric problem*, Geom. Dedicata 64 (1997), 55–68.
 - [E] T. F. Bloom, *Erdős Problem #1045*, https://www.erdosproblems.com/1045.
 - [EHP] P. Erdős, F. Herzog, G. Piranian, *Metric properties of polynomials*, J. Analyse Math. 6 (1958), 125–148.
-- [Er] E. Eren, *The regular polygon maximises the product of distances of n points of given diameter for odd n ≤ 15*,
-  preprint, Zenodo (28 October 2026), doi:10.5281/zenodo.23730135.
+- [Er] Efe Eren, *The regular polygon maximises the product of distances of n points of given diameter for odd
+  n ≤ 15*, preprint, Zenodo (28 October 2026), doi:10.5281/zenodo.23730135.
 - [He] Z. He, *Quadratic local maximality of the regular odd polygon for the fixed-diameter distance product*, preprint,
   Zenodo (3 December 2026), doi:10.5281/zenodo.24797805.
 - [HP] H. Hopf, E. Pannwitz, Aufgabe 167, Jahresber. Deutsch. Math.-Verein. 43 (1934), 114.
