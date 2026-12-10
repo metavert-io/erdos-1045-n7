@@ -126,7 +126,7 @@ triangle L = ∩ⱼ D(Aⱼ, 2). Since ∏ⱼ (B − Aⱼ) = B³ − R³, we get 
 Hadamard's inequality on the columns gives |det M| ≤ ∏ₖ 2mₖ, where mₖ = max_L |zᵏ(z³ − R³)|. By the maximum modulus
 principle, mₖ is attained on the three boundary arcs. Interval evaluation on 4,000 pieces of one arc (the others follow
 by symmetry) gives mₖ ≤ 2.14360, 1.81198, 1.53167, 1.32260. So log Δ ≤ log(64 · 4⁴) + 2 Σ log mₖ ≤ 13.8298. ∎
-(The same argument with five free points is used by coleski for n = 6 [C].)
+(The same argument with three free points is used by coleski for n = 6 [C].)
 
 ## 5. A vertex of degree at least 5
 
